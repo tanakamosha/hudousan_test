@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>物件詳細 - 南野公園町の邸宅 | ファルコン不動産</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Palette: Natural Modern */
+            --primary-color: #C16E53;
+            /* Terracotta */
+            --primary-hover: #A5553D;
+            --text-main: #333333;
+            --text-sub: #777777;
+            --bg-body: #FDFBF7;
+            --bg-card: #FFFFFF;
+            --border-line: #EAE5DE;
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.8;
+            overflow-x: hidden;
+            padding-top: 80px;
+            /* Header height offset */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Typography */
+        h1,
+        h2,
+        h3 {
+            color: #2C2C2C;
+            font-family: 'Shippori Mincho', serif;
+            font-weight: 600;
+        }
+
+        /* 
+           HEADER LAYOUT (PC Standard)
+        */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            display: flex !important;
+            justify-content: center !important;
+        }
+
+        .header-container {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            flex-wrap: nowrap !important;
+            width: 90%;
+            max-width: 1100px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            z-index: 1001;
+            /* Ensure above mobile menu overlay */
+        }
+
+        .logo i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        /* PC Navigation */
+        .nav-pc ul {
+            display: flex !important;
+            gap: 20px !important;
+            align-items: center !important;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main);
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hamburger Menu Button (Hidden on PC) */
+        .hamburger-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1002;
+            /* Above overlay */
+            padding: 0;
+        }
+
+        .hamburger-line {
+            width: 100%;
+            height: 3px;
+            background-color: var(--text-main);
+            border-radius: 3px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Mobile Menu Overlay (Hidden by default) */
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            /* Frosted Glass Effect */
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            transform: translateX(100%);
+            /* Slide from Right */
+        }
+
+        .mobile-nav-content {
+            text-align: center;
+        }
+
+        .mobile-nav-content ul {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .mobile-nav-link {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-main);
+            font-family: 'Shippori Mincho', serif;
+        }
+
+        /* Active State for Mobile Menu */
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .hamburger-btn.active .hamburger-line:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .hamburger-btn.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.active .hamburger-line:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        /* Button Standard */
+        .btn-primary {
+            display: inline-block;
+            padding: 12px 30px;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 2px;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.2);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 102, 0, 0.3);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            margin-bottom: 30px;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Gallery Section (Bento Grid) */
+        .gallery-section {
+            padding: 40px 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 250px 250px;
+            gap: 20px;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            background-color: #f0f0f0;
+        }
+
+        /* PC Grid Allocation */
+        .gallery-item.main {
+            grid-column: 1 / span 1;
+            grid-row: 1 / span 2;
+        }
+
+        .gallery-item.sub-1 {
+            grid-column: 2 / span 2;
+            grid-row: 1 / span 1;
+        }
+
+        .gallery-item.sub-2 {
+            grid-column: 2 / span 1;
+            grid-row: 2 / span 1;
+        }
+
+        .gallery-item.sub-3 {
+            grid-column: 3 / span 1;
+            grid-row: 2 / span 1;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            display: block;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Property Details Layout */
+        .details-section {
+            padding-bottom: 100px;
+        }
+
+        .details-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 2fr;
+            gap: 60px;
+            margin-top: 40px;
+        }
+
+        /* Sidebar (Sticky Specs) */
+        .details-sidebar {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            z-index: 10;
+        }
+
+        .property-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .property-price {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-line);
+            padding-bottom: 20px;
+            display: block;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.05em;
+        }
+
+        .spec-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 8px;
+        }
+
+        .spec-icon {
+            color: var(--primary-color);
+            width: 30px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .description-content h3 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            font-family: 'Shippori Mincho', serif;
+            letter-spacing: 0.1em;
+        }
+
+        .description-text {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 50px;
+            text-align: justify;
+            line-height: 2;
+        }
+
+        .tags-container {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .tag {
+            background-color: #F0EBE0;
+            color: #5d554a;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Footer (Unified Dark) */
+        .footer {
+            background-color: #222222;
+            color: #ffffff;
+            padding: 80px 0 30px;
+            margin-top: 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: block;
+            color: #ffffff !important;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            color: #bbbbbb;
+            line-height: 1.8;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #ffffff;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a,
+        .footer-links li {
+            color: #bbbbbb;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: #ffffff;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid #333333;
+            padding-top: 30px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #666666;
+            letter-spacing: 0.05em;
+        }
+
+        /* Floating CTA */
+        .cta-floating {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            animation: floatIn 1s ease-out;
+        }
+
+        .btn-cta {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            /* REQUIRED: border is none */
+            outline: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(193, 110, 83, 0.4);
+            /* REQUIRED: shadow only */
+            text-decoration: none;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(193, 110, 83, 0.6);
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design (Mobile: Max 768px) */
+        @media (max-width: 768px) {
+
+            /* 1. Header: Switch to Hamburger */
+            .nav-pc {
+                display: none !important;
+                /* Hide PC Nav */
+            }
+
+            .hamburger-btn {
+                display: flex;
+                /* Show Hamburger */
+            }
+
+            /* Logo alignment */
+            .header-container {
+                /* Keep just-cont: space-between to separate logo and burger */
+                justify-content: space-between !important;
+            }
+
+            /* 2. Gallery: Single Column */
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                gap: 15px;
+            }
+
+            .gallery-item.main,
+            .gallery-item.sub-1,
+            .gallery-item.sub-2,
+            .gallery-item.sub-3 {
+                grid-column: auto;
+                grid-row: auto;
+                height: 250px;
+            }
+
+            /* 3. Main Content: Stack */
+            .details-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .details-sidebar {
+                position: static;
+                order: 1;
+                margin-bottom: 20px;
+            }
+
+            .description-content {
+                order: 2;
+            }
+
+            /* 4. Font Size & Padding */
+            body {
+                font-size: 16px;
+                padding-top: 80px;
+            }
+
+            .container {
+                width: 95%;
+                padding: 0 15px;
+            }
+
+            .description-text {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+
+            /* Footer */
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 30px;
+            }
+
+            .footer-links,
+            .footer-col {
+                align-items: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+
+            /* 5. CTA Mobile Adjustment (Smaller) */
+            .cta-floating {
+                width: 90%;
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: 20px;
+                right: auto;
+            }
+
+            .btn-cta {
+                width: 100%;
+                justify-content: center;
+                padding: 10px 20px;
+                /* Reduced padding */
+                font-size: 15px;
+                /* Reduced font size */
+                box-shadow: 0 4px 15px rgba(193, 110, 83, 0.3);
+                /* Softer shadow */
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-feather-pointed"></i> FALCON
+            </a>
+
+            <!-- PC Navigation Menu -->
+            <nav class="nav-pc">
+                <ul>
+                    <li><a href="index.html" class="nav-link">ホーム</a></li>
+                    <li><a href="property.html" class="nav-link">物件一覧</a></li>
+                    <li><a href="about.html" class="nav-link">私たちについて</a></li>
+                    <li><a href="contact.html" class="btn btn-primary">お問い合わせ</a></li>
+                </ul>
+            </nav>
+
+            <!-- Hamburger Button (Mobile Only) -->
+            <button class="hamburger-btn" id="hamburger-btn" aria-label="メニューを開く">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav">
+        <div class="mobile-nav-content">
+            <ul>
+                <li><a href="index.html" class="mobile-nav-link">ホーム</a></li>
+                <li><a href="property.html" class="mobile-nav-link">物件一覧</a></li>
+                <li><a href="about.html" class="mobile-nav-link">私たちについて</a></li>
+                <li><a href="contact.html" class="mobile-nav-link" style="color: var(--primary-color);">お問い合わせ</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">ホーム</a> <i class="fa-solid fa-chevron-right"></i> <span>物件詳細</span>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Main Image - Unsplash -->
+                <div class="gallery-item main">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80"
+                        alt="リビングルーム メイン">
+                </div>
+                <!-- Sub Image 1 (Kitchen) - Unsplash -->
+                <div class="gallery-item sub-1">
+                    <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80"
+                        alt="モダンキッチン">
+                </div>
+
+                <!-- Sub Image 2 (Bathroom) - PARENT DIR (../) -->
+                <div class="gallery-item sub-2">
+                    <img src="../bath.jpg" alt="バスルーム" style="width:100%; border-radius:12px;">
+                </div>
+
+                <!-- Sub Image 3 (Exterior) - PARENT DIR (../) -->
+                <div class="gallery-item sub-3">
+                    <img src="../exterior.jpg" alt="外観" style="width:100%; border-radius:12px;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Details Section -->
+    <section class="details-section">
+        <div class="container">
+            <div class="details-layout">
+
+                <!-- Sidebar (Specs) -->
+                <aside class="details-sidebar">
+                    <h1 class="property-title">南野公園町の邸宅</h1>
+                    <span class="property-price">8,800 万円</span>
+
+                    <ul class="spec-list">
+                        <li><span class="spec-icon"><i class="fa-solid fa-location-dot"></i></span> 住所: 南野公園町 3-5</li>
+                        <li><span class="spec-icon"><i class="fa-solid fa-maximize"></i></span> 敷地: 150.5 m²</li>
+                        <li><span class="spec-icon"><i class="fa-solid fa-bed"></i></span> 間取: 4LDK + 書斎</li>
+                        <li><span class="spec-icon"><i class="fa-solid fa-calendar"></i></span> 築年: 2024年 築浅</li>
+                        <li><span class="spec-icon"><i class="fa-solid fa-train"></i></span> アクセス: 南野駅 徒歩8分</li>
+                    </ul>
+
+                    <div class="tags-container">
+                        <span class="tag">駐車場2台</span>
+                        <span class="tag">ペット可</span>
+                        <span class="tag">南向き</span>
+                        <span class="tag">床暖房</span>
+                        <span class="tag">デザイナーズ</span>
+                    </div>
+                </aside>
+
+                <!-- Main Content (Emotional Text) -->
+                <div class="description-content">
+                    <h3>光と風が通り抜ける、至福のプライベート空間</h3>
+                    <div class="description-text">
+                        <p>南野公園町、静寂な住宅街の一角に佇むこの邸宅は、日々の喧騒を忘れさせてくれるような穏やかな時間が流れています。</p>
+                        <br>
+                        <p>リビングへの扉を開けた瞬間、南向きの大きな窓からたっぷりと降り注ぐ自然光が、部屋全体を温かく包み込みます。高さ3メートルの吹き抜け天井が開放感を演出し、テラコッタ調のフロアタイルが洗練されたモダンさと温かみを両立させています。
+                        </p>
+                        <br>
+                        <p>週末には広々としたアイランドキッチンで、家族や友人と料理を楽しむことも。夜になれば、間接照明の柔らかな灯りが落ち着いた大人の空間を演出します。</p>
+                        <br>
+                        <p>ただ住むだけでなく、「暮らしそのものを楽しむ」ために設計されたこの一邸。あなたの新しい物語が、ここから始まります。</p>
+                    </div>
+
+                    <h3>設備・仕様</h3>
+                    <div class="description-text">
+                        <ul>
+                            <li>・ 24時間換気システム完備</li>
+                            <li>・ 食器洗い乾燥機付きシステムキッチン（Miele社製）</li>
+                            <li>・ 大型ウォークインクローゼット 2箇所</li>
+                            <li>・ EV車充電対応ガレージ</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        <i class="fa-solid fa-feather-pointed" style="color: var(--primary-color);"></i> FALCON
+                    </a>
+                    <p class="footer-desc">
+                        上質な住まいを通じて、<br>
+                        豊かなライフスタイルをご提案いたします。
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Site Map</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">ホーム</a></li>
+                        <li><a href="property.html">物件一覧</a></li>
+                        <li><a href="index.html#about">私たちについて</a></li>
+                        <li><a href="contact.html">お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-phone" style="margin-right: 8px;"></i> 03-1234-5678</li>
+                        <li><i class="fa-regular fa-envelope" style="margin-right: 8px;"></i> info@falcon-re.co.jp</li>
+                        <li><i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i> 東京都港区南青山 3-1-1</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Social</h4>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Falcon Real Estate. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating CTA -->
+    <div class="cta-floating">
+        <a href="contact.html" class="btn-cta">
+            <i class="fa-regular fa-envelope"></i> この物件について問い合わせる
+        </a>
+    </div>
+
+    <!-- JavaScript for Hamburger Menu -->
+    <script>
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        // Toggle Menu
+        hamburgerBtn.addEventListener('click', () => {
+            hamburgerBtn.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+        });
+
+        // Close when link clicked
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburgerBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+            });
+        });
+
+        // Close when clicking outside content (optional but good UX)
+        mobileNav.addEventListener('click', (e) => {
+            if (e.target === mobileNav) {
+                hamburgerBtn.classList.remove('active');
+                mobileNav.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

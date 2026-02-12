@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ファルコン不動産 | Urban & Smart Real Estate</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Shippori+Mincho:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Palette: Urban & Smart */
+            --primary-accent: #FF6600;
+            /* Vibrant Orange (Restrained use) */
+            --text-main: #333333;
+            /* Dark Gray */
+            --text-sub: #777777;
+            /* Medium Gray */
+            --bg-body: #FFFFFF;
+            /* Pure White */
+            --bg-light: #F4F5F7;
+            /* Cool Light Gray */
+            --border-line: #E5E5E5;
+
+            /* Typography */
+            --font-ja-mincho: 'Shippori Mincho', serif;
+            --font-ja-gothic: 'Noto Sans JP', sans-serif;
+            --font-en-serif: 'Playfair Display', serif;
+
+            /* Effects */
+            --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.03);
+            --shadow-hover: 0 20px 50px rgba(0, 0, 0, 0.08);
+            --transition: cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s;
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-ja-gothic);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 2.0;
+            letter-spacing: 0.05em;
+            overflow-x: hidden;
+            /* Prevent horizontal scroll */
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.3s;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* Typography Helper Classes */
+        .text-serif-ja {
+            font-family: var(--font-ja-mincho);
+        }
+
+        .text-serif-en {
+            font-family: var(--font-en-serif);
+        }
+
+        .text-accent {
+            color: var(--primary-accent);
+        }
+
+        h1,
+        h2,
+        h3 {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-en-serif);
+            color: var(--primary-accent);
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-ja-mincho);
+            font-size: 2.4rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--text-main);
+            color: var(--text-main);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-main);
+            color: #fff;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-accent);
+            color: white;
+            border-radius: 2px;
+            box-shadow: 0 4px 15px rgba(255, 102, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: #e65c00;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 102, 0, 0.3);
+        }
+
+        .btn-arrow::after {
+            content: '\f178';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            margin-left: 10px;
+            transition: margin-left 0.3s;
+        }
+
+        .btn-arrow:hover::after {
+            margin-left: 15px;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+            transition: 0.4s;
+            padding: 20px 0;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-en-serif);
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 1001;
+            /* Ensure title stays above overlay */
+        }
+
+        .logo i {
+            color: var(--primary-accent);
+            font-size: 1.2rem;
+        }
+
+        /* Desktop Nav */
+        .nav-pc ul {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary-accent);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-accent);
+        }
+
+        /* Hamburger Menu Button (Hidden on PC) */
+        .hamburger-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 1002;
+            /* Above overlay */
+            padding: 0;
+        }
+
+        .hamburger-line {
+            width: 100%;
+            height: 3px;
+            background-color: var(--text-main);
+            border-radius: 3px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Mobile Menu Overlay (Hidden by default) */
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            transform: translateX(100%);
+        }
+
+        .mobile-nav-content {
+            text-align: center;
+        }
+
+        .mobile-nav-content ul {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .mobile-nav-link {
+            font-size: 1.5rem;
+            /* Larger font for mobile */
+            font-weight: 600;
+            color: var(--text-main);
+            font-family: var(--font-ja-mincho);
+        }
+
+        /* Active State for Mobile Menu */
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .hamburger-btn.active .hamburger-line:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+
+        .hamburger-btn.active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.active .hamburger-line:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background-image: url('https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.4) 60%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding-left: 8%;
+            max-width: 650px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background-color: var(--primary-accent);
+            color: white;
+            padding: 4px 12px;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-family: var(--font-ja-mincho);
+            font-size: 3.5rem;
+            line-height: 1.3;
+            margin-bottom: 30px;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-sub);
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background-color: #fff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid transparent;
+            transition: 0.4s;
+        }
+
+        .feature-item:hover {
+            border-bottom-color: var(--primary-accent);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-accent);
+            margin-bottom: 25px;
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            font-family: var(--font-ja-mincho);
+        }
+
+        .feature-text {
+            font-size: 0.9rem;
+            color: var(--text-sub);
+        }
+
+        /* Properties Section */
+        .properties {
+            padding: 120px 0;
+            background-color: var(--bg-light);
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .property-card {
+            background: #fff;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .property-img-box {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+        }
+
+        .property-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+
+        .property-card:hover .property-img {
+            transform: scale(1.08);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            color: var(--text-main);
+            padding: 6px 14px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .property-body {
+            padding: 30px;
+        }
+
+        .property-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-family: var(--font-ja-mincho);
+        }
+
+        .property-address {
+            color: var(--text-sub);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .property-specs {
+            display: flex;
+            gap: 20px;
+            border-top: 1px solid var(--border-line);
+            padding-top: 20px;
+            margin-bottom: 25px;
+        }
+
+        .spec-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+        }
+
+        .spec-item i {
+            color: #ccc;
+        }
+
+        .property-card:hover .spec-item i {
+            color: var(--primary-accent);
+            transition: 0.3s;
+        }
+
+        .property-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .property-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            font-family: var(--font-en-serif);
+        }
+
+        .btn-link {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-accent);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Achievements */
+        .achievements {
+            padding: 140px 0;
+            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            text-align: center;
+            color: white;
+        }
+
+        .achievements::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .achievements .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .achievements .section-title {
+            color: white;
+        }
+
+        .achievements .section-subtitle {
+            color: var(--primary-accent);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .achievement-num {
+            font-family: var(--font-en-serif);
+            font-size: 4rem;
+            color: white;
+            line-height: 1;
+            margin-bottom: 10px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .achievement-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            color: rgba(255, 255, 255, 0.8);
+            text-transform: uppercase;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #222222;
+            color: #ffffff;
+            padding: 80px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-en-serif);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            display: block;
+            color: #ffffff !important;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+        }
+
+        .footer-desc {
+            font-size: 0.9rem;
+            color: #bbbbbb;
+            line-height: 1.8;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-en-serif);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #ffffff;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a,
+        .footer-links li {
+            color: #bbbbbb;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-accent);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: #ffffff;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: var(--primary-accent);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid #333333;
+            padding-top: 30px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: #666666;
+            letter-spacing: 0.05em;
+        }
+
+        /* Responsive Mobile (Max 768px for Tablet/Mobile) */
+        @media (max-width: 768px) {
+
+            /* General */
+            .container {
+                width: 90%;
+                padding: 0 15px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .section-header {
+                margin-bottom: 3rem;
+            }
+
+            /* Header */
+            .nav-pc {
+                display: none;
+            }
+
+            .hamburger-btn {
+                display: flex;
+            }
+
+            /* Hero */
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-content {
+                padding-left: 0;
+                text-align: center;
+                margin: 0 auto;
+            }
+
+            /* 1. Property List Vertical Stack (1 Col) */
+            .properties-grid {
+                grid-template-columns: 1fr;
+                /* Force 1 column */
+                gap: 30px;
+            }
+
+            /* 2. Vertically Stack Other Sections */
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .achievements-grid {
+                grid-template-columns: 1fr 1fr;
+                /* 2x2 grid for counters */
+                gap: 30px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                /* Vertical Footer */
+                text-align: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+        }
+
+        /* Small Mobile */
+        @media (max-width: 480px) {
+            .achievements-grid {
+                grid-template-columns: 1fr;
+                /* 1 column for very small screens */
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Animation Classes */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .fade-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-feather-pointed"></i> FALCON
+            </a>
+
+            <!-- PC Nav (Standardized) -->
+            <nav class="nav-pc">
+                <ul>
+                    <li><a href="index.html" class="nav-link">ホーム</a></li>
+                    <li><a href="property.html" class="nav-link">物件一覧</a></li>
+                    <li><a href="about.html" class="nav-link">私たちについて</a></li>
+                    <li><a href="contact.html" class="btn btn-primary">お問い合わせ</a></li>
+                </ul>
+            </nav>
+
+            <!-- Hamburger Button (Mobile Only) -->
+            <button class="hamburger-btn" id="hamburger-btn" aria-label="メニューを開く">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav">
+        <div class="mobile-nav-content">
+            <ul>
+                <li><a href="index.html" class="mobile-nav-link">ホーム</a></li>
+                <li><a href="property.html" class="mobile-nav-link">物件一覧</a></li>
+                <li><a href="about.html" class="mobile-nav-link">私たちについて</a></li>
+                <li><a href="contact.html" class="mobile-nav-link" style="color: var(--primary-accent);">お問い合わせ</a></li>
+            </ul>
+        </div>
+    </div>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-up">
+                <span class="hero-label">URBAN LUXURY LIFE</span>
+                <h1 class="hero-title">洗練された日常を、<br>あなたに。</h1>
+                <p class="hero-desc">
+                    都心の喧騒を忘れさせる静寂と、<br>
+                    心満たされる上質な空間をご提案します。
+                </p>
+                <a href="property.html" class="btn btn-primary btn-arrow">物件を探す</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-subtitle">WHY CHOOSE US</span>
+                <h2 class="section-title">ファルコン不動産が選ばれる理由</h2>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item fade-up">
+                    <i class="fa-regular fa-gem feature-icon"></i>
+                    <h3 class="feature-title">厳選された物件のみ</h3>
+                    <p class="feature-text">独自の基準をクリアした、資産価値の高い<br>上質な物件だけを取り扱っております。</p>
+                </div>
+                <div class="feature-item fade-up" style="transition-delay: 0.1s;">
+                    <i class="fa-regular fa-handshake feature-icon"></i>
+                    <h3 class="feature-title">専任コンシェルジュ</h3>
+                    <p class="feature-text">お客様一人ひとりに専任の担当がつき、<br>ご要望に沿った最適なプランをご提案します。</p>
+                </div>
+                <div class="feature-item fade-up" style="transition-delay: 0.2s;">
+                    <i class="fa-solid fa-shield-halved feature-icon"></i>
+                    <h3 class="feature-title">安心のサポート体制</h3>
+                    <p class="feature-text">契約からご入居、その後のアフターケアまで。<br>法務・税務の専門家とも連携して支えます。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section class="properties">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-subtitle">LATEST COLLECTION</span>
+                <h2 class="section-title">注目の物件リスト</h2>
+            </div>
+
+            <div class="properties-grid">
+                <!-- Property 1 -->
+                <div class="property-card fade-up">
+                    <div class="property-img-box">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80"
+                            alt="南青山の邸宅" class="property-img">
+                        <span class="status-badge">New</span>
+                    </div>
+                    <div class="property-body">
+                        <h3 class="property-title">南青山の邸宅</h3>
+                        <span class="property-address">東京都港区南青山 4-2-1</span>
+                        <div class="property-specs">
+                            <span class="spec-item"><i class="fa-solid fa-maximize"></i> 120m²</span>
+                            <span class="spec-item"><i class="fa-solid fa-bed"></i> 3LDK</span>
+                            <span class="spec-item"><i class="fa-solid fa-train"></i> 徒歩5分</span>
+                        </div>
+                        <div class="property-footer">
+                            <span class="property-price">¥128,000,000</span>
+                            <a href="property.html" class="btn-link">詳細を見る <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 2 -->
+                <div class="property-card fade-up" style="transition-delay: 0.1s;">
+                    <div class="property-img-box">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80"
+                            alt="代官山テラス" class="property-img">
+                    </div>
+                    <div class="property-body">
+                        <h3 class="property-title">代官山テラス</h3>
+                        <span class="property-address">東京都渋谷区猿楽町</span>
+                        <div class="property-specs">
+                            <span class="spec-item"><i class="fa-solid fa-maximize"></i> 95m²</span>
+                            <span class="spec-item"><i class="fa-solid fa-bed"></i> 2LDK</span>
+                            <span class="spec-item"><i class="fa-solid fa-train"></i> 徒歩8分</span>
+                        </div>
+                        <div class="property-footer">
+                            <span class="property-price">¥98,000,000</span>
+                            <a href="property.html" class="btn-link">詳細を見る <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 3 -->
+                <div class="property-card fade-up" style="transition-delay: 0.2s;">
+                    <div class="property-img-box">
+                        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80"
+                            alt="広尾ガーデン" class="property-img">
+                    </div>
+                    <div class="property-body">
+                        <h3 class="property-title">広尾ガーデン</h3>
+                        <span class="property-address">東京都渋谷区広尾</span>
+                        <div class="property-specs">
+                            <span class="spec-item"><i class="fa-solid fa-maximize"></i> 150m²</span>
+                            <span class="spec-item"><i class="fa-solid fa-bed"></i> 4LDK</span>
+                            <span class="spec-item"><i class="fa-solid fa-train"></i> 徒歩3分</span>
+                        </div>
+                        <div class="property-footer">
+                            <span class="property-price">¥210,000,000</span>
+                            <a href="property.html" class="btn-link">詳細を見る <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="property.html" class="btn btn-outline">すべての物件を見る</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements -->
+    <section class="achievements">
+        <div class="container">
+            <div class="section-header fade-up">
+                <span class="section-subtitle">OUR TRACK RECORD</span>
+                <h2 class="section-title">揺るぎない実績</h2>
+            </div>
+            <div class="achievements-grid">
+                <div class="achievement-item fade-up">
+                    <span class="achievement-num" data-target="20">0</span>
+                    <span class="achievement-label">年の経験</span>
+                </div>
+                <div class="achievement-item fade-up">
+                    <span class="achievement-num" data-target="3600">0</span>
+                    <span class="achievement-label">成約件数</span>
+                </div>
+                <div class="achievement-item fade-up">
+                    <span class="achievement-num" data-target="98">0</span>
+                    <span class="achievement-label">顧客満足度 (%)</span>
+                </div>
+                <div class="achievement-item fade-up">
+                    <span class="achievement-num" data-target="1">0</span>
+                    <span class="achievement-label">エリアシェア</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="index.html" class="footer-logo">
+                        <i class="fa-solid fa-feather-pointed" style="color: var(--primary-accent);"></i> FALCON
+                    </a>
+                    <p class="footer-desc">
+                        上質な住まいを通じて、<br>
+                        豊かなライフスタイルをご提案いたします。
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Site Map</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">ホーム</a></li>
+                        <li><a href="property.html">物件一覧</a></li>
+                        <li><a href="index.html#about">私たちについて</a></li>
+                        <li><a href="contact.html">お問い合わせ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <ul class="footer-links">
+                        <li><i class="fa-solid fa-phone" style="margin-right: 8px;"></i> 03-1234-5678</li>
+                        <li><i class="fa-regular fa-envelope" style="margin-right: 8px;"></i> info@falcon-re.co.jp</li>
+                        <li><i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i> 東京都港区南青山 3-1-1</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Social</h4>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Falcon Real Estate. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Scroll Animation Observer
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+            // Counter Animation
+            const counters = document.querySelectorAll('.achievement-num');
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = +counter.getAttribute('data-target');
+                        const duration = 2000;
+                        const increment = target / (duration / 16);
+
+                        let current = 0;
+                        const updateCounter = () => {
+                            current += increment;
+                            if (current < target) {
+                                counter.textContent = Math.ceil(current);
+                                requestAnimationFrame(updateCounter);
+                            } else {
+                                counter.textContent = target;
+                            }
+                        };
+                        updateCounter();
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+            counters.forEach(c => counterObserver.observe(c));
+
+            // Header Scroll Effect
+            const header = document.querySelector('.header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.style.padding = '10px 0';
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.boxShadow = '0 5px 20px rgba(0,0,0,0.05)';
+                } else {
+                    header.style.padding = '20px 0';
+                    header.style.background = 'rgba(255, 255, 255, 0.9)';
+                    header.style.boxShadow = 'none';
+                }
+            });
+
+            // Hamburger Menu Logic
+            const hamburgerBtn = document.getElementById('hamburger-btn');
+            const mobileNav = document.getElementById('mobile-nav');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+            if (hamburgerBtn && mobileNav) {
+                // Toggle Menu
+                hamburgerBtn.addEventListener('click', () => {
+                    hamburgerBtn.classList.toggle('active');
+                    mobileNav.classList.toggle('active');
+                });
+
+                // Close when link clicked
+                mobileNavLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        hamburgerBtn.classList.remove('active');
+                        mobileNav.classList.remove('active');
+                    });
+                });
+
+                // Close when clicking outside content
+                mobileNav.addEventListener('click', (e) => {
+                    if (e.target === mobileNav) {
+                        hamburgerBtn.classList.remove('active');
+                        mobileNav.classList.remove('active');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
